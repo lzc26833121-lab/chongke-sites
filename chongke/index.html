@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>充氪联合控股 Chongke United Holdings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08090f; --bg2:#0d0f17; --panel:#12141f; --panel2:#171a29;
+  --ink:#f2f3f9; --muted:#9aa1b8; --faint:#646b84;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --violet:#7c6cff; --cyan:#3fe0ff; --gold:#e3b959; --choc:#e08a4c;
+  --glow:rgba(124,108,255,.35);
+  --nav:rgba(8,9,15,.78);
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+html[data-theme="light"]{
+  --bg:#f4f5fa; --bg2:#eceef6; --panel:#ffffff; --panel2:#f7f8fc;
+  --ink:#14161f; --muted:#565d75; --faint:#8a90a6;
+  --line:rgba(20,22,31,.10); --line2:rgba(20,22,31,.20);
+  --violet:#5b4be0; --cyan:#0090b8; --gold:#a87c14; --choc:#b45f22;
+  --glow:rgba(91,75,224,.22);
+  --nav:rgba(244,245,250,.82);
+  --shadow:0 24px 50px rgba(30,34,60,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"Manrope","Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  transition:background .4s,color .4s;
+}
+::selection{background:var(--violet);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:2.25rem}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4.5vw,48px)}
+
+/* progress + nav */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));z-index:90}
+header{position:fixed;inset:0 0 auto;z-index:80;background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+.logo .mark{width:34px;height:34px;flex:none;position:relative}
+.logo small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:9.5px;letter-spacing:.22em;color:var(--muted)}
+.nav nav{display:flex;gap:4px;margin-left:auto}
+.nav nav a{padding:8px 13px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--muted);transition:.25s}
+.nav nav a:hover,.nav nav a.on{color:var(--ink);background:var(--panel2)}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:16px;flex:none;transition:.25s}
+.icon-btn:hover{border-color:var(--violet);color:var(--violet);transform:translateY(-1px)}
+#menuBtn{display:none}
+
+/* hero */
+.hero{position:relative;padding:158px 0 0;overflow:hidden;background:
+  radial-gradient(900px 520px at 82% 8%,var(--glow),transparent 62%),
+  radial-gradient(700px 500px at 4% 90%,rgba(63,224,255,.10),transparent 60%),var(--bg)}
+#atom{position:absolute;right:-140px;top:40px;width:min(720px,92vw);height:min(720px,92vw);opacity:.95;pointer-events:none}
+.hero-in{position:relative;z-index:2}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.24em;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:7px 16px;background:var(--panel)}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+h1{font-size:clamp(52px,9.5vw,118px);line-height:1.04;font-weight:900;letter-spacing:-.01em;margin:30px 0 8px}
+h1 .en{display:block;font-family:"Manrope",sans-serif;font-weight:800;font-size:clamp(20px,3.4vw,40px);letter-spacing:.14em;color:transparent;-webkit-text-stroke:1.2px var(--faint);margin-top:14px}
+h1 .grad{background:linear-gradient(92deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:620px;color:var(--muted);font-size:clamp(16px,2vw,19px);margin-top:22px}
+.lede b{color:var(--ink)}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:999px;font-weight:800;font-size:15px;transition:.28s;border:1px solid var(--line2)}
+.btn.solid{background:linear-gradient(92deg,var(--violet),#5a8cff);color:#fff;border-color:transparent;box-shadow:0 14px 34px var(--glow)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost:hover{border-color:var(--violet);color:var(--violet)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:64px 0 0;position:relative;z-index:2}
+.hstat{background:var(--panel);padding:26px 24px}
+.hstat .n{font-size:clamp(34px,4.6vw,52px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.hstat .n sup{font-size:.45em;color:var(--cyan)}
+.hstat p{color:var(--muted);font-size:13.5px;margin-top:9px}
+.hstat:nth-child(1) .n{color:var(--cyan)} .hstat:nth-child(2) .n{color:var(--gold)} .hstat:nth-child(3) .n{color:var(--choc)}
+
+/* ticker */
+.ticker{margin-top:56px;border-block:1px solid var(--line);overflow:hidden;padding:14px 0;position:relative;z-index:2;background:var(--bg2)}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 30s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker span{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:var(--muted);padding:0 26px;white-space:nowrap}
+.ticker b{color:var(--ink)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:clamp(72px,10vw,120px) 0 0}
+.sec-head{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:44px}
+.sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--violet);font-size:14px;letter-spacing:.2em;padding-bottom:12px}
+h2{font-size:clamp(32px,5vw,54px);font-weight:900;line-height:1.15;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);max-width:520px;margin-left:auto;font-size:15.5px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* structure diagram */
+.parent-node{max-width:560px;margin:0 auto;text-align:center;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:24px;padding:30px 26px;box-shadow:var(--shadow);position:relative;z-index:2}
+.parent-node .tag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.26em;color:var(--violet)}
+.parent-node h3{font-size:clamp(24px,3.6vw,34px);font-weight:900;margin:8px 0 4px}
+.parent-node p{color:var(--muted);font-size:14px}
+.branches{position:relative;height:74px;max-width:980px;margin:0 auto}
+.branches svg{width:100%;height:100%;overflow:visible}
+.branches path{fill:none;stroke:var(--line2);stroke-width:1.5;stroke-dasharray:5 6;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-22}}
+.subs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sub-card{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px 26px;position:relative;overflow:hidden;transition:.35s;width:100%}
+.sub-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c)}
+.sub-card:hover{transform:translateY(-5px);border-color:var(--line2);box-shadow:var(--shadow)}
+.sub-card.sel{border-color:var(--c);box-shadow:0 18px 44px -18px var(--c)}
+.sub-card .row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.sub-card .en{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
+.sub-card h3{font-size:25px;font-weight:900;margin-top:6px;line-height:1.3}
+.sub-card .role{color:var(--muted);font-size:14px;margin-top:10px;min-height:44px}
+.ring{flex:none;width:86px;height:86px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .track{fill:none;stroke:var(--line);stroke-width:7}
+.ring .val{fill:none;stroke:var(--c);stroke-width:7;stroke-linecap:round;stroke-dasharray:226;stroke-dashoffset:226;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:19px;font-weight:800}
+.ring b small{font-size:11px;color:var(--muted)}
+.bar{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:20px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c),transparent 160%);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.sub-card .meta{display:flex;justify-content:space-between;margin-top:12px;font-size:12.5px;color:var(--faint);font-family:"IBM Plex Mono",monospace}
+.sub-card .go{margin-top:18px;font-weight:800;font-size:14px;color:var(--c)}
+
+/* detail panel */
+.detail{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(26px,4vw,44px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);position:relative;overflow:hidden}
+.detail::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--c)}
+.detail h3{font-size:clamp(26px,4vw,38px);font-weight:900;line-height:1.25}
+.detail .full{color:var(--muted);margin-top:6px;font-size:15px}
+.detail .desc{color:var(--muted);margin-top:18px;font-size:15.5px}
+.detail .desc b{color:var(--ink)}
+.facts{display:grid;gap:0}
+.fact{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.fact span{color:var(--faint);font-size:13.5px;flex:none}
+.fact b{text-align:right;font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-size:13px;font-weight:600;border:1px solid var(--line2);border-radius:999px;padding:6px 14px;color:var(--muted);transition:.25s}
+.chip:hover{color:var(--ink);border-color:var(--c);transform:translateY(-1px)}
+.chip.overseas{color:var(--c);border-color:var(--c)}
+.fade-swap{animation:swap .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* calculator */
+.calc{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:28px;padding:clamp(28px,4.5vw,52px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px)}
+.calc h3{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.3}
+.calc .hint{color:var(--muted);margin-top:12px;font-size:15px}
+.slider-row{margin-top:34px}
+.slider-row label{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:14px}
+.slider-row label output{font-family:"IBM Plex Mono",monospace;color:var(--violet);font-size:20px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--violet) var(--fill,10%),var(--bg2) var(--fill,10%));outline:none;min-height:36px;background-clip:content-box;padding:14px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:7px solid var(--violet);cursor:grab;box-shadow:0 6px 18px var(--glow)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:6px solid var(--violet);cursor:grab}
+.calc-out{display:grid;gap:12px;align-content:center}
+.out-row{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 22px;display:flex;align-items:center;gap:16px}
+.out-row .dot{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c);flex:none}
+.out-row p{font-weight:700}
+.out-row small{display:block;color:var(--faint);font-weight:500;font-size:12.5px}
+.out-row b{margin-left:auto;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--c);white-space:nowrap}
+
+/* global */
+.places{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.place{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;transition:.35s;position:relative;overflow:hidden}
+.place:hover{transform:translateY(-5px);border-color:var(--line2)}
+.place .coord{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--faint);letter-spacing:.1em}
+.place h3{font-size:22px;font-weight:900;margin:12px 0 4px}
+.place .who{color:var(--violet);font-weight:700;font-size:13.5px}
+.place p{color:var(--muted);font-size:14px;margin-top:10px}
+.place .pin{position:absolute;right:20px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(63,224,255,.5);animation:pin 2.4s infinite}
+@keyframes pin{70%{box-shadow:0 0 0 12px rgba(63,224,255,0)}100%{box-shadow:0 0 0 0 rgba(63,224,255,0)}}
+
+/* governance + news */
+.gov{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gov-card{border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--panel);transition:.35s}
+.gov-card:hover{border-color:var(--violet);transform:translateY(-4px)}
+.gov-card .num{font-family:"IBM Plex Mono",monospace;color:var(--violet);font-size:13px;letter-spacing:.2em}
+.gov-card h3{font-size:20px;font-weight:900;margin:14px 0 8px}
+.gov-card p{color:var(--muted);font-size:14.5px}
+.news{display:grid;gap:0;border-top:1px solid var(--line)}
+.news a{display:grid;grid-template-columns:150px 1fr auto;gap:22px;align-items:center;padding:24px 8px;border-bottom:1px solid var(--line);transition:.3s}
+.news a:hover{background:var(--panel);padding-left:18px}
+.news .cat{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;color:var(--violet)}
+.news h3{font-size:clamp(17px,2.4vw,21px);font-weight:800}
+.news p{color:var(--muted);font-size:14px;margin-top:3px}
+.news .arr{font-size:22px;color:var(--faint);transition:.3s}
+.news a:hover .arr{color:var(--violet);transform:translateX(5px)}
+
+/* faq */
+.faq{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;text-align:left;padding:22px 6px;font-weight:800;font-size:16.5px}
+.faq-item button span:last-child{color:var(--violet);font-size:22px;transition:.35s;flex:none}
+.faq-item.open button span:last-child{transform:rotate(45deg)}
+.faq-body{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.7,.2,1)}
+.faq-body p{color:var(--muted);padding:0 6px 24px;max-width:820px;font-size:15px}
+
+/* footer */
+footer{margin-top:clamp(80px,11vw,130px);border-top:1px solid var(--line);background:var(--bg2);padding:64px 0 40px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+footer h4{font-size:13px;letter-spacing:.18em;color:var(--faint);margin-bottom:16px;font-family:"IBM Plex Mono",monospace;font-weight:600}
+footer li{list-style:none;margin-bottom:10px}
+footer li a,footer li span{color:var(--muted);font-size:14.5px;transition:.25s}
+footer li a:hover{color:var(--violet)}
+.foot-brand p{color:var(--muted);font-size:14.5px;max-width:340px;margin-top:14px}
+.foot-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:48px;padding-top:26px;color:var(--faint);font-size:13px;font-family:"IBM Plex Mono",monospace}
+#toTop{display:none;position:fixed;right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:48px;height:48px;border-radius:50%;background:var(--panel2);border:1px solid var(--line2);font-size:19px;z-index:70;opacity:0;pointer-events:none;transform:translateY(12px);transition:.35s;box-shadow:var(--shadow)}
+#toTop.show{display:block;opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{border-color:var(--violet);color:var(--violet)}
+
+/* search overlay */
+#searchOverlay{position:fixed;inset:0;z-index:100;background:rgba(4,5,10,.72);backdrop-filter:blur(10px);display:none;padding:12vh 20px 20px}
+#searchOverlay.open{display:block}
+.search-box{max-width:620px;margin:0 auto;background:var(--panel);border:1px solid var(--line2);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);animation:swap .35s}
+.search-box input{width:100%;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:18px;padding:22px 26px;border-bottom:1px solid var(--line)}
+.search-results{max-height:46vh;overflow:auto;padding:10px}
+.search-results a{display:flex;justify-content:space-between;gap:16px;padding:14px 16px;border-radius:14px;font-weight:700}
+.search-results a:hover{background:var(--panel2)}
+.search-results small{color:var(--faint);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em}
+.search-empty{padding:26px;color:var(--muted);text-align:center}
+
+@media(max-width:960px){
+  .subs,.gov{grid-template-columns:1fr}
+  .places{grid-template-columns:1fr 1fr}
+  .detail,.calc{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .branches{display:none}
+  .parent-node{margin-bottom:18px}
+  #atom{right:-260px;top:90px;opacity:.55}
+}
+@media(max-width:720px){
+  .nav nav{position:fixed;inset:64px 0 auto;flex-direction:column;background:var(--nav);backdrop-filter:blur(18px);padding:14px 20px 22px;border-bottom:1px solid var(--line);display:none}
+  .nav nav.open{display:flex}
+  .nav nav a{padding:13px 14px;font-size:16px}
+  #menuBtn{display:grid;margin-left:auto}
+  .nav .icon-btn{margin-left:0}
+  .news a{grid-template-columns:1fr auto}
+  .news .cat{display:none}
+  .places{grid-template-columns:1fr}
+  .logo small{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="充氪联合控股首页">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="4.5" fill="#7c6cff"/>
+        <ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#3fe0ff" stroke-width="1.6"/>
+        <ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#7c6cff" stroke-width="1.6" transform="rotate(60 20 20)"/>
+        <ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#e3b959" stroke-width="1.6" transform="rotate(120 20 20)"/>
+      </svg>
+      <span>充氪联合控股<small>CHONGKE UNITED HOLDINGS</small></span>
+    </a>
+    <button id="menuBtn" class="icon-btn" aria-label="打开菜单">☰</button>
+    <nav id="mainNav">
+      <a href="#structure">控股架构</a>
+      <a href="#equity">股权测算</a>
+      <a href="#global">全球布局</a>
+      <a href="#governance">公司治理</a>
+      <a href="#news">集团动态</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <button id="searchBtn" class="icon-btn" aria-label="搜索（Ctrl+K）">⌕</button>
+    <button id="themeBtn" class="icon-btn" aria-label="切换深浅色">◐</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <canvas id="atom" aria-hidden="true"></canvas>
+    <div class="wrap hero-in">
+      <span class="kicker"><i></i>CHONGKE UNITED HOLDINGS INC. · 总部设于美国</span>
+      <h1>充氪<span class="grad">联合控股</span>
+        <span class="en">CHONGKE UNITED HOLDINGS</span>
+      </h1>
+      <p class="lede">充氪联合控股有限公司是充田集团、维大集团与巧克力工作室有限公司的<b>控股母公司</b>。我们以长期资本连接产业、科技与创意，让三大集团在同一张资产负债表上各自生长。</p>
+      <div class="hero-cta">
+        <a class="btn solid" href="#structure">查看控股架构 ↓</a>
+        <a class="btn ghost" href="#equity">股权穿透测算</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="n"><span data-count="67">0</span><sup>%</sup></div><p>持有充田集团股权<br>绝对控股</p></div>
+        <div class="hstat"><div class="n"><span data-count="51">0</span><sup>%</sup></div><p>持有维大集团股权<br>控股股东</p></div>
+        <div class="hstat"><div class="n"><span data-count="100">0</span><sup>%</sup></div><p>持有巧克力工作室股权<br>全资子公司</p></div>
+        <div class="hstat"><div class="n"><span data-count="3">0</span><sup>家</sup></div><p>下辖集团<br>产业 · 资本 · 创意</p></div>
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+  </div>
+
+  <!-- STRUCTURE -->
+  <section id="structure">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="no">01 / STRUCTURE</span>
+        <h2>控股架构</h2>
+        <p>一层控股，三大集团。点击任意一家，查看其股权比例、定位与核心资产。</p>
+      </div>
+
+      <div class="parent-node reveal">
+        <span class="tag">PARENT COMPANY · 控股母公司</span>
+        <h3>充氪联合控股有限公司</h3>
+        <p>Chongke United Holdings Inc. · 总部设于美国</p>
+      </div>
+      <div class="branches" aria-hidden="true">
+        <svg viewBox="0 0 980 74" preserveAspectRatio="none">
+          <path d="M490 0 V30 M163 30 H817 M163 30 V74 M490 30 V74 M817 30 V74"/>
+        </svg>
+      </div>
+
+      <div class="subs" id="subs"></div>
+      <div class="detail reveal" id="detail"></div>
+    </div>
+  </section>
+
+  <!-- EQUITY CALC -->
+  <section id="equity">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="no">02 / EQUITY</span>
+        <h2>股权穿透测算</h2>
+        <p>拖动滑杆，测算持有充氪联合控股一定比例股份时，对三大下辖集团的间接持股比例。</p>
+      </div>
+      <div class="calc">
+        <div>
+          <h3>你持有充氪<br>多少股份？</h3>
+          <p class="hint">间接持股 = 你在充氪的持股比例 × 充氪对该集团的持股比例。测算仅用于理解控股结构，不构成任何投资建议。</p>
+          <div class="slider-row">
+            <label for="stake">持有充氪联合控股股份 <output id="stakeOut">10%</output></label>
+            <input type="range" id="stake" min="1" max="100" value="10" step="1">
+          </div>
+        </div>
+        <div class="calc-out" id="calcOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOBAL -->
+  <section id="global">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="no">03 / GLOBAL</span>
+        <h2>全球布局</h2>
+        <p>母公司立足美国，下辖集团的运营版图横跨新加坡、中国与日本。</p>
+      </div>
+      <div class="places">
+        <article class="place reveal"><span class="pin"></span><span class="coord">UNITED STATES</span><h3>美国</h3><div class="who">充氪联合控股 · 全球总部</div><p>Chongke United Holdings Inc. 所在地，负责集团层面的资本配置、控股管理与全球战略。</p></article>
+        <article class="place reveal"><span class="pin"></span><span class="coord">SINGAPORE</span><h3>新加坡</h3><div class="who">充田集团 · 集团总部</div><p>Chongtian Group (Singapore) Pte. Ltd. 所在地，统筹充田集团的全球业务与海外控股平台。</p></article>
+        <article class="place reveal"><span class="pin"></span><span class="coord">CHINA</span><h3>中国</h3><div class="who">三大集团 · 核心运营地</div><p>充田集团（中国）股份有限公司、维大集团股份有限公司与巧克力工作室有限公司的主要经营与团队所在地。</p></article>
+        <article class="place reveal"><span class="pin"></span><span class="coord">JAPAN</span><h3>日本</h3><div class="who">日本充田重工株式会社</div><p>充田海外控股旗下核心企业，承担重工制造与工程装备相关的海外业务。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOVERNANCE -->
+  <section id="governance">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="no">04 / GOVERNANCE</span>
+        <h2>公司治理</h2>
+        <p>控股而不干预经营——充氪管资本与底线，下辖集团管业务与增长。</p>
+      </div>
+      <div class="gov">
+        <article class="gov-card reveal"><span class="num">PRINCIPLE 01</span><h3>控股管理</h3><p>充氪以股东身份行使表决权，决定三大集团的董事任免、重大投资与资本结构，日常经营由各集团管理层自主负责。</p></article>
+        <article class="gov-card reveal"><span class="num">PRINCIPLE 02</span><h3>独立运营</h3><p>充田、维大与巧克力工作室各自拥有独立的品牌、管理团队与财务核算，集团之间按市场化原则协同。</p></article>
+        <article class="gov-card reveal"><span class="num">PRINCIPLE 03</span><h3>长期资本</h3><p>不追逐短期套利。充氪的持股比例以长期控股为目标设计：67% 的绝对控股、51% 的控股与 100% 的全资，各有其治理逻辑。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="no">05 / NEWS</span>
+        <h2>集团动态</h2>
+        <p>来自充氪及下辖三大集团的最新消息。</p>
+      </div>
+      <div class="news">
+        <a href="#structure" data-goto="chongtian"><span class="cat">充田集团</span><span><h3>北京充田建发集团加入，充田核心企业增至 11 家</h3><p>充田集团核心企业版图再扩容，海外控股旗下 swt 芯片与日本充田重工协同推进。</p></span><span class="arr">→</span></a>
+        <a href="#structure" data-goto="weida"><span class="cat">维大集团</span><span><h3>维维医疗成立，维大集团子公司增至 11 家</h3><p>维大集团（股票代码 380204）布局医疗服务、健康管理、医疗器械与医药研发。</p></span><span class="arr">→</span></a>
+        <a href="#structure" data-goto="chocolate"><span class="cat">巧克力工作室</span><span><h3>巧克力工作室有限公司完成全资整合</h3><p>充氪联合控股持有其 100% 股权，工作室成为集团创意与内容能力的专属平台。</p></span><span class="arr">→</span></a>
+        <a href="#global"><span class="cat">充氪控股</span><span><h3>充氪联合控股官网正式上线</h3><p>控股架构、股权结构与全球布局首次集中公开，三大集团持股比例一目了然。</p></span><span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="no">06 / FAQ</span>
+        <h2>常见问题</h2>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item"><button><span>充氪联合控股与三大集团是什么关系？</span><span>+</span></button><div class="faq-body"><p>充氪联合控股有限公司（Chongke United Holdings Inc.，总部设于美国）是控股母公司，下辖充田集团、维大集团与巧克力工作室有限公司，分别持有 67%、51% 与 100% 股权。</p></div></div>
+        <div class="faq-item"><button><span>为什么三家持股比例各不相同？</span><span>+</span></button><div class="faq-body"><p>67% 对充田集团是绝对控股，重大事项可独立决定；51% 对维大集团是控股，在保持控制权的同时保留其他股东的参与空间；100% 对巧克力工作室是全资持有，创意业务完全内化、统一调度。</p></div></div>
+        <div class="faq-item"><button><span>充田集团总部在哪里？</span><span>+</span></button><div class="faq-body"><p>充田集团全称充田集团（中国）股份有限公司，集团总部设于新加坡（Chongtian Group (Singapore) Pte. Ltd.）；其海外控股平台充田海外控股有限公司总部设于美国，旗下核心企业包括 swt 芯片设计和代工厂与日本充田重工株式会社。</p></div></div>
+        <div class="faq-item"><button><span>维大集团的股票代码是多少？</span><span>+</span></button><div class="faq-body"><p>维大集团股份有限公司股票代码为 380204。充氪联合控股持有其 51% 股权，为控股股东。</p></div></div>
+        <div class="faq-item"><button><span>巧克力工作室是做什么的？</span><span>+</span></button><div class="faq-body"><p>巧克力工作室有限公司是充氪全资持有的创意工作室，承担集团的品牌视觉、内容制作与数字体验设计，是三大集团共享的创意能力平台。</p></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top">
+          <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="4.5" fill="#7c6cff"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#3fe0ff" stroke-width="1.6"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#7c6cff" stroke-width="1.6" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#e3b959" stroke-width="1.6" transform="rotate(120 20 20)"/></svg>
+          <span>充氪联合控股<small>CHONGKE UNITED HOLDINGS</small></span>
+        </a>
+        <p>充氪联合控股有限公司 · Chongke United Holdings Inc.<br>总部设于美国，控股充田、维大与巧克力工作室三大集团。</p>
+      </div>
+      <div><h4>下辖集团</h4><ul>
+        <li><a href="#structure" data-goto="chongtian">充田集团 · 67%</a></li>
+        <li><a href="#structure" data-goto="weida">维大集团 · 51%</a></li>
+        <li><a href="#structure" data-goto="chocolate">巧克力工作室 · 100%</a></li>
+      </ul></div>
+      <div><h4>集团</h4><ul>
+        <li><a href="#structure">控股架构</a></li>
+        <li><a href="#equity">股权测算</a></li>
+        <li><a href="#global">全球布局</a></li>
+        <li><a href="#governance">公司治理</a></li>
+      </ul></div>
+      <div><h4>更多</h4><ul>
+        <li><a href="#news">集团动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><span>股票代码 · 维大 380204</span></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© CHONGKE UNITED HOLDINGS INC.</span>
+      <span>充田 67% · 维大 51% · 巧克力 100%</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<div id="searchOverlay" role="dialog" aria-label="站内搜索">
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="搜索：充田 / 维大 / 股权 / 总部…" autocomplete="off">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- data ---------- */
+var SUBS = [
+  {
+    id:"chongtian", name:"充田集团", en:"CHONGTIAN GROUP", pct:67, color:"var(--cyan)", hex:"#3fe0ff",
+    role:"产业与科技板块 · 绝对控股", control:"绝对控股",
+    full:"充田集团（中国）股份有限公司 · 总部设于新加坡 Chongtian Group (Singapore) Pte. Ltd.",
+    desc:"充氪旗下<b>产业与科技</b>核心。充田集团直接控股 9 家核心企业，并通过充田海外控股有限公司（总部设于美国）持有 swt 芯片与日本充田重工，核心企业合计 <b>11 家</b>，版图覆盖科技、车队、资产、出版、应用发行、安保、建设开发与芯片制造。",
+    facts:[["充氪持股","67% · 绝对控股"],["集团总部","新加坡"],["海外控股","充田海外控股 · 美国"],["核心企业","11 家"]],
+    chips:["福建省充田科技有限公司","Axm车队集团有限责任公司","福建南方资产有限公司","充田出版社","飞库工作室群有限公司","充开应用发行有限公司","昌田安保服务有限公司","北京充田建发集团","充田海外控股有限公司"],
+    overseas:["swt 芯片设计和代工厂","日本充田重工株式会社"]
+  },
+  {
+    id:"weida", name:"维大集团", en:"WEIDA GROUP · 380204", pct:51, color:"var(--gold)", hex:"#e3b959",
+    role:"资本与综合产业板块 · 控股", control:"控股股东",
+    full:"维大集团股份有限公司 · 股票代码 380204",
+    desc:"充氪旗下<b>资本与综合产业</b>核心。维大集团下辖 <b>11 家子公司</b>，最新成立的维维医疗布局医疗服务、健康管理、医疗器械与医药研发；集团市值约 <b>8.02 万亿美元</b>。总裁 King 与执行副总裁小超组成核心领导层。",
+    facts:[["充氪持股","51% · 控股股东"],["股票代码","380204"],["集团市值","约 8.02 万亿美元"],["子公司","11 家（含维维医疗）"]],
+    chips:["维维医疗（维医）","维维健康管理中心","维维第一医院（筹建）"],
+    overseas:[]
+  },
+  {
+    id:"chocolate", name:"巧克力工作室", en:"CHOCOLATE STUDIO", pct:100, color:"var(--choc)", hex:"#e08a4c",
+    role:"创意与内容板块 · 全资子公司", control:"全资持有",
+    full:"巧克力工作室有限公司 · 充氪联合控股全资子公司",
+    desc:"充氪旗下<b>创意与内容</b>平台，由充氪 <b>100% 全资持有</b>。工作室承担集团的品牌视觉、内容制作与数字体验设计，为充田、维大两大集团提供统一的创意能力支持，决策链最短、调度最灵活。",
+    facts:[["充氪持股","100% · 全资"],["公司全称","巧克力工作室有限公司"],["业务方向","品牌视觉 · 内容制作 · 数字体验"],["服务对象","充氪全集团"]],
+    chips:["品牌视觉设计","内容制作","数字体验设计"],
+    overseas:[]
+  }
+];
+
+/* ---------- ticker ---------- */
+var tickItems = ["充氪联合控股 <b>CHONGKE UNITED HOLDINGS INC.</b>","充田集团 <b>67%</b>","维大集团 <b>51%</b>","巧克力工作室 <b>100%</b>","维大集团股票代码 <b>380204</b>","总部 · <b>美国</b>","充田集团总部 · <b>新加坡</b>","核心企业 <b>11 + 11</b>"];
+var tickHTML = tickItems.map(function(t){return "<span>"+t+"</span><span>◆</span>";}).join("");
+document.getElementById("tickerTrack").innerHTML = tickHTML + tickHTML;
+
+/* ---------- subsidiary cards + detail ---------- */
+var subsEl = document.getElementById("subs");
+var detailEl = document.getElementById("detail");
+var selected = "chongtian";
+
+subsEl.innerHTML = SUBS.map(function(s){
+  return '<button class="sub-card" data-id="'+s.id+'" style="--c:'+s.color+'" aria-pressed="false">'
+    + '<span class="row"><span><span class="en">'+s.en+'</span><h3>'+s.name+'</h3></span>'
+    + '<span class="ring"><svg width="86" height="86" viewBox="0 0 86 86"><circle class="track" cx="43" cy="43" r="36"/><circle class="val" data-pct="'+s.pct+'" cx="43" cy="43" r="36"/></svg><b><span>'+s.pct+'<small>%</small></span></b></span></span>'
+    + '<span class="role" style="display:block">'+s.role+'</span>'
+    + '<span class="bar" style="display:block"><i data-w="'+s.pct+'"></i></span>'
+    + '<span class="meta"><span>充氪持股</span><span>'+s.control+'</span></span>'
+    + '<span class="go" style="display:block">查看详情 →</span></button>';
+}).join("");
+
+function renderDetail(id){
+  var s = null;
+  SUBS.forEach(function(x){ if(x.id===id) s=x; });
+  if(!s) return;
+  selected = id;
+  document.querySelectorAll(".sub-card").forEach(function(c){
+    var on = c.getAttribute("data-id")===id;
+    c.classList.toggle("sel", on);
+    c.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  var chips = s.chips.map(function(c){return '<span class="chip">'+c+'</span>';}).join("")
+    + s.overseas.map(function(c){return '<span class="chip overseas">'+c+' · 海外控股旗下</span>';}).join("");
+  detailEl.style.setProperty("--c", s.color);
+  detailEl.innerHTML =
+    '<div class="fade-swap"><h3>'+s.name+'</h3><p class="full">'+s.full+'</p>'
+    + '<p class="desc">'+s.desc+'</p>'
+    + (chips ? '<div class="chips">'+chips+'</div>' : '') + '</div>'
+    + '<div class="facts fade-swap">'
+    + s.facts.map(function(f){return '<div class="fact"><span>'+f[0]+'</span><b>'+f[1]+'</b></div>';}).join("")
+    + '<div class="fact"><span>控股母公司</span><b>充氪联合控股有限公司</b></div></div>';
+}
+subsEl.addEventListener("click", function(e){
+  var card = e.target.closest(".sub-card");
+  if(card) renderDetail(card.getAttribute("data-id"));
+});
+renderDetail("chongtian");
+
+document.querySelectorAll("[data-goto]").forEach(function(a){
+  a.addEventListener("click", function(){ renderDetail(a.getAttribute("data-goto")); });
+});
+
+/* ---------- reveal + rings + bars + count-up ---------- */
+function animateIn(el){
+  el.classList.add("in");
+  el.querySelectorAll(".ring .val").forEach(function(v){
+    var pct = +v.getAttribute("data-pct");
+    v.style.strokeDashoffset = String(226 * (1 - pct/100));
+  });
+  el.querySelectorAll(".bar i").forEach(function(b){ b.style.width = b.getAttribute("data-w") + "%"; });
+}
+if("IntersectionObserver" in window && !reduced){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ animateIn(en.target); io.unobserve(en.target); } });
+  }, {threshold:.18});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  io.observe(subsEl);
+} else {
+  document.querySelectorAll(".reveal").forEach(animateIn);
+  animateIn(subsEl);
+}
+
+document.querySelectorAll("[data-count]").forEach(function(el){
+  var target = +el.getAttribute("data-count");
+  if(reduced){ el.textContent = target; return; }
+  var t0 = null;
+  function step(ts){
+    if(!t0) t0 = ts;
+    var p = Math.min((ts - t0) / 1500, 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1-p, 3)));
+    if(p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+});
+
+/* ---------- equity calculator ---------- */
+var stake = document.getElementById("stake");
+var stakeOut = document.getElementById("stakeOut");
+var calcOut = document.getElementById("calcOut");
+function renderCalc(){
+  var v = +stake.value;
+  stakeOut.textContent = v + "%";
+  stake.style.setProperty("--fill", v + "%");
+  calcOut.innerHTML = SUBS.map(function(s){
+    var indirect = (v * s.pct / 100);
+    var txt = (Math.round(indirect * 10) / 10).toString().replace(/\.0$/, "");
+    return '<div class="out-row" style="--c:'+s.color+'"><span class="dot"></span>'
+      + '<p>'+s.name+'<small>充氪持有 '+s.pct+'% · '+s.control+'</small></p>'
+      + '<b>'+txt+'%</b></div>';
+  }).join("");
+}
+stake.addEventListener("input", renderCalc);
+renderCalc();
+
+/* ---------- faq ---------- */
+document.querySelectorAll(".faq-item").forEach(function(item){
+  var btn = item.querySelector("button"), body = item.querySelector(".faq-body");
+  btn.addEventListener("click", function(){
+    var open = item.classList.contains("open");
+    document.querySelectorAll(".faq-item.open").forEach(function(o){
+      o.classList.remove("open"); o.querySelector(".faq-body").style.maxHeight = "0";
+    });
+    if(!open){ item.classList.add("open"); body.style.maxHeight = body.scrollHeight + "px"; }
+  });
+});
+
+/* ---------- nav / progress / toTop / theme ---------- */
+var menuBtn = document.getElementById("menuBtn"), mainNav = document.getElementById("mainNav");
+menuBtn.addEventListener("click", function(){ mainNav.classList.toggle("open"); });
+mainNav.addEventListener("click", function(){ mainNav.classList.remove("open"); });
+
+var progress = document.getElementById("progress"), toTop = document.getElementById("toTop");
+var sections = ["structure","equity","global","governance","news","faq"];
+window.addEventListener("scroll", function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  toTop.classList.toggle("show", h.scrollTop > 700);
+  var current = "";
+  sections.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el && el.getBoundingClientRect().top < 180) current = id;
+  });
+  mainNav.querySelectorAll("a").forEach(function(a){
+    a.classList.toggle("on", a.getAttribute("href") === "#" + current);
+  });
+}, {passive:true});
+toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"}); });
+
+document.getElementById("themeBtn").addEventListener("click", function(){
+  var html = document.documentElement;
+  html.setAttribute("data-theme", html.getAttribute("data-theme") === "dark" ? "light" : "dark");
+});
+
+/* ---------- search ---------- */
+var INDEX = [
+  {t:"控股架构 · 三大集团持股", k:"架构 持股 67 51 100 充田 维大 巧克力", href:"#structure", tag:"STRUCTURE"},
+  {t:"充田集团详情（67%）", k:"充田 新加坡 swt 芯片 重工 海外控股 北京充田建发", href:"#structure", tag:"CHONGTIAN", goto:"chongtian"},
+  {t:"维大集团详情（51%）", k:"维大 380204 股票 市值 维维医疗 King 小超", href:"#structure", tag:"WEIDA", goto:"weida"},
+  {t:"巧克力工作室详情（100%）", k:"巧克力 工作室 全资 创意 品牌 内容", href:"#structure", tag:"CHOCOLATE", goto:"chocolate"},
+  {t:"股权穿透测算", k:"股权 测算 间接持股 计算 滑杆", href:"#equity", tag:"EQUITY"},
+  {t:"全球布局 · 美国 / 新加坡 / 中国 / 日本", k:"全球 总部 美国 新加坡 中国 日本 布局", href:"#global", tag:"GLOBAL"},
+  {t:"公司治理", k:"治理 控股 独立运营 长期资本", href:"#governance", tag:"GOVERNANCE"},
+  {t:"集团动态", k:"新闻 动态 维维医疗 北京充田建发 上线", href:"#news", tag:"NEWS"},
+  {t:"常见问题", k:"faq 问题 为什么 持股比例", href:"#faq", tag:"FAQ"}
+];
+var overlay = document.getElementById("searchOverlay");
+var sInput = document.getElementById("searchInput");
+var sResults = document.getElementById("searchResults");
+function renderSearch(q){
+  q = (q || "").trim().toLowerCase();
+  var hits = INDEX.filter(function(i){ return !q || (i.t + " " + i.k).toLowerCase().indexOf(q) > -1; });
+  sResults.innerHTML = hits.length
+    ? hits.map(function(i){ return '<a href="'+i.href+'"'+(i.goto?' data-goto="'+i.goto+'"':'')+'><span>'+i.t+'</span><small>'+i.tag+'</small></a>'; }).join("")
+    : '<div class="search-empty">没有找到相关内容，换个关键词试试</div>';
+  sResults.querySelectorAll("[data-goto]").forEach(function(a){
+    a.addEventListener("click", function(){ renderDetail(a.getAttribute("data-goto")); });
+  });
+  sResults.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", closeSearch);
+  });
+}
+function openSearch(){ overlay.classList.add("open"); renderSearch(""); setTimeout(function(){ sInput.focus(); }, 30); }
+function closeSearch(){ overlay.classList.remove("open"); sInput.value = ""; }
+document.getElementById("searchBtn").addEventListener("click", openSearch);
+overlay.addEventListener("click", function(e){ if(e.target === overlay) closeSearch(); });
+sInput.addEventListener("input", function(){ renderSearch(sInput.value); });
+document.addEventListener("keydown", function(e){
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); openSearch(); }
+  if(e.key === "Escape") closeSearch();
+});
+
+/* ---------- hero atom canvas ---------- */
+var canvas = document.getElementById("atom");
+var ctx = canvas.getContext("2d");
+var W = 0, H = 0, mx = 0, my = 0, running = true;
+function sizeCanvas(){
+  var r = canvas.getBoundingClientRect();
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = r.width; H = r.height;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+sizeCanvas();
+window.addEventListener("resize", sizeCanvas);
+document.querySelector(".hero").addEventListener("pointermove", function(e){
+  mx = (e.clientX / window.innerWidth - .5) * 26;
+  my = (e.clientY / window.innerHeight - .5) * 26;
+});
+var orbits = [
+  {r:.40, tilt:.34, rot:0,          speed:.55, color:"#3fe0ff", e:0},
+  {r:.40, tilt:.34, rot:Math.PI/3,  speed:-.42, color:"#7c6cff", e:2.1},
+  {r:.40, tilt:.34, rot:2*Math.PI/3,speed:.34, color:"#e3b959", e:4.2},
+  {r:.27, tilt:.5,  rot:.6,         speed:.8,  color:"#e08a4c", e:1.2}
+];
+var stars = [];
+for(var i=0;i<70;i++) stars.push({x:Math.random(), y:Math.random(), r:Math.random()*1.6+.4, p:Math.random()*6.28});
+function drawAtom(t){
+  ctx.clearRect(0,0,W,H);
+  var cx = W/2 + mx, cy = H/2 + my, base = Math.min(W,H);
+  stars.forEach(function(s){
+    ctx.globalAlpha = .25 + .55 * Math.abs(Math.sin(t/900 + s.p));
+    ctx.fillStyle = "#aab4ff";
+    ctx.beginPath(); ctx.arc(s.x*W, s.y*H, s.r, 0, 6.29); ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  var glow = ctx.createRadialGradient(cx,cy,0,cx,cy,base*.22);
+  glow.addColorStop(0,"rgba(124,108,255,.85)");
+  glow.addColorStop(.35,"rgba(124,108,255,.28)");
+  glow.addColorStop(1,"rgba(124,108,255,0)");
+  ctx.fillStyle = glow;
+  ctx.beginPath(); ctx.arc(cx,cy,base*.22,0,6.29); ctx.fill();
+  ctx.fillStyle = "#cfc8ff";
+  ctx.beginPath(); ctx.arc(cx,cy,base*.035,0,6.29); ctx.fill();
+  orbits.forEach(function(o){
+    var R = base * o.r;
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate(o.rot + t/60000);
+    ctx.strokeStyle = o.color; ctx.globalAlpha = .5; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.ellipse(0,0,R,R*o.tilt,0,0,6.29); ctx.stroke();
+    var a = o.e + t/1000 * o.speed;
+    var ex = Math.cos(a)*R, ey = Math.sin(a)*R*o.tilt;
+    ctx.globalAlpha = 1; ctx.fillStyle = o.color;
+    ctx.shadowColor = o.color; ctx.shadowBlur = 18;
+    ctx.beginPath(); ctx.arc(ex,ey,5.5,0,6.29); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.restore();
+  });
+  ctx.globalAlpha = 1;
+}
+if(reduced){
+  drawAtom(1200);
+} else {
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(en){ running = en[0].isIntersecting; }).observe(canvas);
+  }
+  (function loop(t){ if(running) drawAtom(t || 0); requestAnimationFrame(loop); })(0);
+}
+})();
+</script>
+</body>
+</html>

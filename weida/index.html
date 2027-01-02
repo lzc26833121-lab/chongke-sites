@@ -2277,8 +2277,12 @@ copyText(m.full,'留言内容已复制');
 document.getElementById('certBtn').addEventListener('click',function(){
   var no=document.getElementById('certNo').value.trim().toUpperCase();
   var r=document.getElementById('certResult');
-  if(no==='WD20270102001'){
-    r.innerHTML='<p><b>高级传讯师证</b></p><p>姓名：邇abc</p><p>等级：高级</p><p>颁发机关：维大集团</p><p>证书编号：WD20270102001</p><p>状态：<b>有效</b></p>';
+  var certs={
+    'WD20270102001':{name:'邇abc'},
+    'WD20270102002':{name:'哈基米'}
+  };
+  if(certs[no]){
+    r.innerHTML='<p><b>高级传讯师证</b></p><p>姓名：'+certs[no].name+'</p><p>等级：高级</p><p>颁发机关：维大集团</p><p>证书编号：'+no+'</p><p>发证日期：2027-01-02</p><p>状态：<b>有效</b></p>';
   }else{
     r.innerHTML='<p>未查到该证书，请核对编号后重试。</p>';
   }
